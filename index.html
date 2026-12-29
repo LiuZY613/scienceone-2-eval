@@ -174,11 +174,11 @@ dialog{max-width:min(755px,95vw);width:100%;max-height:91dvh;padding:0;border:0;
 <div class="tablewrap"><table><caption>四种使用途径与本次评测范围</caption><thead><tr><th>路径</th><th>入口与标识</th><th>实际覆盖</th></tr></thead><tbody>
 <tr><th>国科大 SEP</th><td>ScienceOne 网页版<br>科学对话（Chat）</td><td>可以对话，未找到模型 API 入口，未用于本次评测 <a class="cite" href="#s16">16</a></td></tr>
 <tr class="focusrow"><th>磐石理论物理用户群</th><td><code>api.scienceone.ac.cn/gateway/v1</code><br>scienceone</td><td>本次答题与接口观测</td></tr>
-<tr><th>官网 → 中国科技云</th><td><code>uni-api.cstcloud.cn/v1</code><br>S1-Omni</td><td>查到调用手册，未验证账号权限及可用性 <a class="cite" href="#s3">3</a></td></tr>
+<tr><th>官网 → 中国科技云</th><td><code>uni-api.cstcloud.cn/v1</code><br>S1-Omni <a class="cite" href="#s3">3</a></td><td>需要课题组报批审核，目前未获得回信</td></tr>
 <tr><th>开源权重自部署</th><td><code>ScienceOne-AI/S1-Omni</code><br>参考服务名 s1-omni</td><td>核对词表与代码，未加载权重运行 <a class="cite" href="#s4">4</a></td></tr>
 </tbody></table></div>
 <details><summary>对照科技云手册与网关返回字段</summary><p>科技云的 <a href="https://uni-api.cstcloud.cn/doc/llm/scienceone/#s1-omni" target="_blank" rel="noreferrer noopener">S1-Omni 专节 ↗</a> 说明，非流式结果可包含 <code>final_text</code> 和 <code>result</code>。对于性质回归等任务，可以在结果中查看解码器选择和预测值。流式示例为较大的文本块，每块另带 <code>final_text</code>。</p><p>本次网关的同类原题四次都返回 <code>usage</code>，未看到上述两个顶层字段。下文可查看<a href="#case4">四次原答</a>。服务方可以转换输出格式，因此只据此确认对外协议有差异。这里对照的是科技云手册与本次记录，没有把手册示例当作另一次实测。</p></details>
-<p class="fine">科技云首页当时提示，本轮科研专用额度申请与审核已结束。本次未验证科技云账号权限，也未自行部署权重。<a class="cite" href="#s3">3</a><a class="cite" href="#s4">4</a></p>
+<p class="fine">本次评测未通过中国科技云调用 S1-Omni，也未自行部署权重。</p>
 </div></section>
 <section id="scores"><div class="sect"><b>03</b><span>能力实测</span></div><div class="content">
 <h2>磐石理论物理用户群所提供接口的实测成绩</h2>
