@@ -119,11 +119,11 @@ dialog{max-width:min(755px,95vw);width:100%;max-height:91dvh;padding:0;border:0;
 <div class="mast" id="verdict" role="region" aria-labelledby="title"><div class="wrap cover">
 <div class="opening"><div class="eyebrow"><i></i>独立评测 <span>2026.12.29</span></div>
 <h1 id="title">磐石 <span class="n20">2.0</span> 评测<em>结论</em></h1>
-<p>用户群测试接口的模型名是 <code>scienceone</code>。我们无法核实该名称对应的模型版本，<strong>因此无法直接评估磐石 2.0 本身的能力。</strong></p>
+<p>我们从磐石理论物理用户群获得了测试接口，模型名为 <code>scienceone</code>。本次评测中，我们无法核实其底层模型，且无法从相关渠道获取磐石 2.0 大模型本身的接口。<strong>因此，本次成绩不能代表磐石 2.0 的实际能力。</strong></p>
 <p>公开版磐石 2.0 的<a class="researchlink" href="https://arxiv.org/html/2607.15686v1#S3.SS1.p1" target="_blank" rel="noreferrer noopener">视觉语言主干</a><a class="researchlink" href="https://arxiv.org/html/2604.21409v1#S3.SS1.p2" target="_blank" rel="noreferrer noopener">基于 Qwen3-VL-32B-Thinking 训练</a>。实测分词特征与该主干不符，更符合 GPT-5 系列使用的 <a class="researchlink" href="https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/model.py#L35" target="_blank" rel="noreferrer noopener">o200k 分词器</a>。</p>
 <p><strong>结合流式输出和返回字段，我们判断该接口大概率调用了 GPT 系列模型。</strong></p>
 <a class="go" href="#trace">查看判断依据 <span>↓</span></a><a class="skip" href="#scores">查看实测成绩 ↘</a></div>
-<figure class="evidence"><figcaption>两种分词器与实测结果的吻合次数</figcaption><p class="lexicon">分词器把文字切成词元（token）。<strong>o200k</strong> 的基础词表约 20 万项。磐石 2.0（S1-Omni）沿用 <strong>Qwen3-VL</strong> 的基础词表，约 15.2 万项。两者的合并规则也不同，同一句话的切分位置和词元数可能不同。</p><div class="matches"><div>输入 token 数一致</div><div class="matchrow"><span>o200k</span><i aria-hidden="true" style="--n:46;--t:46"></i><b>46 <small>/ 46</small></b></div><div class="matchrow"><span>S1-Omni</span><i aria-hidden="true" style="--n:7;--t:46"></i><b>7 <small>/ 46</small></b></div></div><div class="matches"><div>整段流式输出的切分位置一致</div><div class="matchrow"><span>o200k</span><i aria-hidden="true" style="--n:41;--t:42"></i><b>41 <small>/ 42</small></b></div><div class="matchrow"><span>S1-Omni</span><i aria-hidden="true" style="--n:2;--t:42"></i><b>2 <small>/ 42</small></b></div></div><p>o200k 并非 GPT-5 独有。匹配次数不能换算成概率，也不能据此确定具体型号。</p></figure>
+<figure class="evidence"><figcaption>两种分词器与实测结果的吻合次数</figcaption><p class="lexicon">分词器把文字切成词元（token）。<strong>o200k</strong> 的基础词表约 20 万项。磐石 2.0（S1-Omni）沿用 <strong>Qwen3-VL</strong> 的基础词表，约 15.2 万项。两者的合并规则也不同，同一句话的切分位置和词元数可能不同。</p><div class="matches"><div>输入 token 数一致</div><div class="matchrow"><span>o200k</span><i aria-hidden="true" style="--n:46;--t:46"></i><b>46 <small>/ 46</small></b></div><div class="matchrow"><span>S1-Omni</span><i aria-hidden="true" style="--n:7;--t:46"></i><b>7 <small>/ 46</small></b></div></div><div class="matches"><div>整段流式输出的切分位置一致</div><div class="matchrow"><span>o200k</span><i aria-hidden="true" style="--n:41;--t:42"></i><b>41 <small>/ 42</small></b></div><div class="matchrow"><span>S1-Omni</span><i aria-hidden="true" style="--n:2;--t:42"></i><b>2 <small>/ 42</small></b></div></div><p>o200k 是 GPT 系列的分词器。</p></figure>
 </div></div>
 <article class="wrap">
 <section id="trace"><div class="sect"><b>01</b><span>判断依据</span></div><div class="content">
@@ -164,16 +164,16 @@ dialog{max-width:min(755px,95vw);width:100%;max-height:91dvh;padding:0;border:0;
 <details><summary>两种协议的额外计量</summary><p>相同的简短英文指令在 Chat Completions 计 13 个输入 token，在 Responses 计 3,488 个。6 次 Responses 记录均含一项 3,475 个输入 token 的附加计量，具体来源未知。记录连接标记的 63 次请求都对应相同标记，仍可能在其下游分流。两种协议没有混在分词统计里。</p><div id="metaView"></div></details>
 </div></div></div></div></section>
 <section id="origin"><div class="sect"><b>02</b><span>接入过程</span></div>
-<div class="content"><h2>从官网到用户群测试接口</h2>
+<div class="content"><h2>从官网到磐石理论物理用户群</h2>
 <p class="intro">2026 年 7 月 17 日，中国科学院在世界人工智能大会上发布磐石·科学基础大模型 2.0。我们希望测试它在实验设计、程序修复和论文复核中的表现。<a class="cite" href="#s1">1</a></p>
 <ol class="timeline">
 <li><time>2026.12</time><div><h4>登录国科大 SEP</h4>最初在官网没有找到可选中磐石 2.0 的 API。通过中国科学院大学 SEP 登录后，我能使用网页版 Chat，但在自己的账号页面里没有找到模型 API 入口。<a class="cite" href="#s16">16</a></div></li>
-<li><time>2026.12</time><div><h4>加入理论物理用户群</h4>经学长介绍，我进入“磐石理论物理用户群”，按群公告中的流程申请并获得了测试接口。<a class="cite" href="#s2">2</a></div></li>
+<li><time>2026.12</time><div><h4>加入磐石理论物理用户群</h4>经学长介绍，我加入该群，按群公告中的流程申请并获得了测试接口。<a class="cite" href="#s2">2</a></div></li>
 <li><time>12.28–29</time><div><h4>通过 OpenCode 评测</h4>我在 OpenCode 中选择 <code>scienceone/scienceone</code>。发给网关的模型名是 <code>scienceone</code>，接口未返回可核验的权重版本。</div></li>
-<li><time>12.29</time><div><h4>复查中国科技云手册</h4>从官网的申请链接找到了明确列出 <code>S1-Omni</code> 的调用手册。科技云与用户群接口的域名、调用名均不同。没有查到两者固定使用同一模型的说明。<a class="cite" href="#s3">3</a></div></li></ol>
+<li><time>12.29</time><div><h4>复查中国科技云手册</h4>从官网的申请链接找到了明确列出 <code>S1-Omni</code> 的调用手册。科技云与群内提供的接口使用不同的域名和模型名。没有查到两者固定使用同一模型的说明。<a class="cite" href="#s3">3</a></div></li></ol>
 <div class="tablewrap"><table><caption>四种使用途径与本次评测范围</caption><thead><tr><th>路径</th><th>入口与标识</th><th>实际覆盖</th></tr></thead><tbody>
 <tr><th>国科大 SEP</th><td>ScienceOne 网页版<br>科学对话（Chat）</td><td>可以对话，未找到模型 API 入口，未用于本次评测 <a class="cite" href="#s16">16</a></td></tr>
-<tr class="focusrow"><th>用户群测试入口</th><td><code>api.scienceone.ac.cn/gateway/v1</code><br>scienceone</td><td>本次答题与接口观测</td></tr>
+<tr class="focusrow"><th>磐石理论物理用户群</th><td><code>api.scienceone.ac.cn/gateway/v1</code><br>scienceone</td><td>本次答题与接口观测</td></tr>
 <tr><th>官网 → 中国科技云</th><td><code>uni-api.cstcloud.cn/v1</code><br>S1-Omni</td><td>查到调用手册，未验证账号权限及可用性 <a class="cite" href="#s3">3</a></td></tr>
 <tr><th>开源权重自部署</th><td><code>ScienceOne-AI/S1-Omni</code><br>参考服务名 s1-omni</td><td>核对词表与代码，未加载权重运行 <a class="cite" href="#s4">4</a></td></tr>
 </tbody></table></div>
@@ -181,8 +181,8 @@ dialog{max-width:min(755px,95vw);width:100%;max-height:91dvh;padding:0;border:0;
 <p class="fine">科技云首页当时提示，本轮科研专用额度申请与审核已结束。本次未验证科技云账号权限，也未自行部署权重。<a class="cite" href="#s3">3</a><a class="cite" href="#s4">4</a></p>
 </div></section>
 <section id="scores"><div class="sect"><b>03</b><span>能力实测</span></div><div class="content">
-<h2>用户群接口的三轮实测成绩</h2>
-<p class="intro">三轮主卷共 21 题。用户群接口与 GPT-6.2 Sol 共同交卷的 19 题均获满分，另两题因用户群接口断连缺测。成绩相同不能证明底层模型相同。</p>
+<h2>磐石理论物理用户群所提供接口的实测成绩</h2>
+<p class="intro">三轮主卷共 21 题。该接口与 GPT-6.2 Sol 共同交卷的 19 题均获满分，另两题因该接口断连缺测。成绩相同不能证明底层模型相同。</p>
 <div class="figure"><div class="fighead"><div><div class="kicker">2026.12.28　/　V2.1</div><h3>七个入口的逐题得分</h3></div></div>
 <div class="tablewrap" id="matrix"></div>
 <div class="hint">选择分数查看原始评语。1–4 为数学题，5–7 为科研任务。<span class="mobileonly">可横向滚动查看其余题目。</span></div>
