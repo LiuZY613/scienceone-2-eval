@@ -1,0 +1,7 @@
+﻿left,right,vocab_left,vocab_right,same_vocab_and_ids,merges_left,merges_right,same_ordered_merges,same_pretokenizer,added_left,added_right,same_added_tokens
+ScienceOne-AI/S1-Omni,ScienceOne-AI/S1-VL-32B,151643,151643,True,151387,151387,True,True,33,26,False
+ScienceOne-AI/S1-Omni,Qwen/Qwen3-VL-32B-Thinking,151643,151643,True,151387,151387,True,True,33,26,False
+ScienceOne-AI/S1-VL-32B,Qwen/Qwen3-VL-32B-Thinking,151643,151643,True,151387,151387,True,True,26,26,True
+ScienceOne-AI/S1-Base-671B,deepseek-ai/DeepSeek-R1,128000,128000,True,127741,127741,True,True,818,818,True
+ScienceOne-AI/S1-Omni,deepseek-ai/DeepSeek-R1,151643,128000,False,151387,127741,False,False,33,818,False
+ScienceOne-AI/S1-Omni,openai/gpt-oss-120b,151643,199998,False,151387,446189,False,False,33,21,False
