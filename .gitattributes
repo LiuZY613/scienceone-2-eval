@@ -1,3 +1,5 @@
 * text=auto eol=lf
 /index.html -text
 /data/* -text
+/questions/** -text
+/questions.zip binary

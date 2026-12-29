@@ -1,6 +1,6 @@
 # [直接阅读《磐石 2.0 评测手记：高分来自哪个模型？》 ↗](https://liuzy613.github.io/scienceone-2-eval/)
 
-[离线版 HTML](https://github.com/LiuZY613/scienceone-2-eval/raw/refs/heads/main/index.html) · [随文数据](data/) · [复核脚本](verify.py)
+[**浏览全部试题**](questions/README.md) · [**下载空白题包（ZIP）**](https://liuzy613.github.io/scienceone-2-eval/questions.zip) · [离线版 HTML](https://github.com/LiuZY613/scienceone-2-eval/raw/refs/heads/main/index.html) · [随文数据](data/) · [复核脚本](verify.py)
 
 2026 年 12 月 29 日 · 独立评测
 
@@ -14,6 +14,12 @@
 
 **这些成绩归于实测的网关入口。** 现有证据支持优先考虑 GPT 系列参与生成的可能，尚不能确定具体版本、上游服务商或是否存在多模型分流。评测没有通过中国科技云的 `S1-Omni` 接口或本地部署权重重跑同卷。
 
+## 试题与配套文件
+
+[题目目录](questions/README.md) 包含三轮主卷 21 题、V4 卷外挑战 1 题和物理小测 10 题。可逐题查看原文和程序修复题的初始源码，也可直接读取 [32 条完整用户提示](questions/prompts.jsonl)。[58 条接口实验输入](questions/probes.jsonl) 单独列出。
+
+空白题包不含答卷和隐藏答案。各卷第 05 题需要评测方提供独立测量工具，ZIP 未包含原仪器服务。若想自行作答，请只下载题包，避免先读到下方的评分和答卷。
+
 ## 复核数据
 
 下载仓库后，在项目根目录运行 `python verify.py`。脚本仅使用 Python 3 标准库，在本地核对网页与 12 份数据的一致性，并复算主要统计结果。无需 API 密钥。
@@ -23,7 +29,7 @@
 - **第一批接口实验**　[词表](data/scienceone-vocab.csv) · [同网关对照](data/scienceone-control.csv) · [图片用量](data/scienceone-imgs.csv)
 - **第二批接口实验**　[分词计数](data/scienceone-tokens.csv) · [流式计量](data/scienceone-streams.csv) · [相同文本的两次输出](data/scienceone-paired.json)
 
-网页由原报告 `scienceone-final.html` 原样更名为 `index.html`，下载后可离线打开。文中的实验档案路径指向评测时的本地目录。仓库收录随文数据和报告内的发版海报，群聊截图、个人凭据及完整请求日志未收录。数据含部分题面和答案，后续盲测应另选题目。
+网页由原报告 `scienceone-final.html` 原样更名为 `index.html`，下载后可离线打开。文中的实验档案路径指向评测时的本地目录。仓库收录试题、随文数据和报告内的发版海报，群聊截图、个人凭据及完整请求日志未收录。数据含部分题面和答案，后续盲测应另选题目。
 
 ## 主要公开资料
 
